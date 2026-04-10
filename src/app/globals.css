@@ -1,26 +1,234 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ============================================================================
+   GAQ Demandas - Design System
+   Paleta quente: laranja, âmbar, marrom, creme
+   Inspirado nas referências visuais fornecidas
+   ============================================================================ */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Warm palette */
+  --color-amber-50: #fffbeb;
+  --color-amber-100: #fef3c7;
+  --color-amber-200: #fde68a;
+  --color-amber-300: #fcd34d;
+  --color-amber-400: #fbbf24;
+  --color-amber-500: #f59e0b;
+  --color-amber-600: #d97706;
+  --color-amber-700: #b45309;
+  --color-amber-800: #92400e;
+  --color-amber-900: #78350f;
+
+  --color-warm-50: #fdf8f0;
+  --color-warm-100: #f8edd8;
+  --color-warm-200: #f0d9b0;
+  --color-warm-300: #e5be7f;
+  --color-warm-400: #d9a04e;
+  --color-warm-500: #c8862e;
+  --color-warm-600: #b06b1f;
+  --color-warm-700: #8e5219;
+  --color-warm-800: #6e3f16;
+  --color-warm-900: #4a2a0f;
+
+  --color-brown-50: #faf6f1;
+  --color-brown-100: #f0e6d6;
+  --color-brown-200: #dfc9a8;
+  --color-brown-300: #c9a674;
+  --color-brown-400: #b88a4e;
+  --color-brown-500: #a06f35;
+  --color-brown-600: #82562a;
+  --color-brown-700: #654224;
+  --color-brown-800: #4d321d;
+  --color-brown-900: #3a2516;
+
+  --color-cream-50: #fefdfb;
+  --color-cream-100: #fdf9f0;
+  --color-cream-200: #faf2e0;
+  --color-cream-300: #f5e8cc;
+  --color-cream-400: #eddbb0;
+  --color-cream-500: #e3cb91;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --background: #fdf8f0;
+  --foreground: #3a2516;
+  --card: #ffffff;
+  --card-hover: #fdf9f0;
+  --border: #f0e6d6;
+  --border-strong: #dfc9a8;
+  --muted: #f8edd8;
+  --muted-foreground: #82562a;
+  --primary: #d97706;
+  --primary-hover: #b45309;
+  --primary-light: #fef3c7;
+  --accent: #92400e;
+  --accent-light: #fde68a;
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --info: #2563eb;
+  --sidebar-bg: #3a2516;
+  --sidebar-text: #f8edd8;
+  --sidebar-active: #d97706;
+  --gradient-start: #f59e0b;
+  --gradient-mid: #d97706;
+  --gradient-end: #92400e;
+  --header-gradient: linear-gradient(135deg, #f59e0b 0%, #d97706 40%, #92400e 100%);
+}
+
+html, body, #__next {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans, 'Segoe UI', system-ui, -apple-system, sans-serif);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #dfc9a8;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c9a674;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes pulse-amber {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out both;
+}
+
+.animate-slide-left {
+  animation: slideInLeft 0.4s ease-out both;
+}
+
+.animate-slide-right {
+  animation: slideInRight 0.4s ease-out both;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.3s ease-out both;
+}
+
+.animate-pulse-amber {
+  animation: pulse-amber 2s ease-in-out infinite;
+}
+
+/* Staggered animation delays */
+.delay-1 { animation-delay: 0.05s; }
+.delay-2 { animation-delay: 0.1s; }
+.delay-3 { animation-delay: 0.15s; }
+.delay-4 { animation-delay: 0.2s; }
+.delay-5 { animation-delay: 0.25s; }
+.delay-6 { animation-delay: 0.3s; }
+
+/* Glass effect */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Warm gradient backgrounds */
+.bg-warm-gradient {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 40%, #92400e 100%);
+}
+
+.bg-warm-gradient-soft {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 50%, #fcd34d 100%);
+}
+
+.bg-warm-gradient-dark {
+  background: linear-gradient(135deg, #78350f 0%, #92400e 40%, #4a2a0f 100%);
+}
+
+/* Card hover effect */
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(146, 64, 14, 0.12);
+}
+
+/* Status badges */
+.status-rascunho { background: #f3f4f6; color: #6b7280; }
+.status-em-aprovacao { background: #fef3c7; color: #92400e; }
+.status-aprovado { background: #d1fae5; color: #065f46; }
+.status-recusado { background: #fee2e2; color: #991b1b; }
+.status-em-andamento { background: #dbeafe; color: #1e40af; }
+.status-concluido { background: #d1fae5; color: #065f46; }
+.status-cancelado { background: #f3f4f6; color: #6b7280; text-decoration: line-through; }
+
+/* Wizard steps */
+.wizard-step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.wizard-step::after {
+  content: '';
+  position: absolute;
+  right: -1.5rem;
+  width: 2rem;
+  height: 2px;
+  background: var(--border);
+}
+.wizard-step:last-child::after {
+  display: none;
+}
+.wizard-step.active .wizard-dot {
+  background: var(--primary);
+  color: white;
+}
+.wizard-step.completed .wizard-dot {
+  background: var(--success);
+  color: white;
 }

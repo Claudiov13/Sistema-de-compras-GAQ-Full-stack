@@ -1,36 +1,167 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GAQ Demandas
 
-## Getting Started
+Aplicacao web para gestao de requisicoes de contratacao publica, com frontend em Next.js, backend via Route Handlers, banco em Supabase/PostgreSQL, fluxo parametrico e painel administrativo sem codigo.
 
-First, run the development server:
+## Escopo entregue
+
+- cadastro e acompanhamento de requisicoes
+- wizard de nova requisicao com calculo de modalidade em tempo real
+- roteamento de aprovacao orientado a dados
+- snapshots de configuracao, fluxo e documentos no envio
+- logs de auditoria e historico de aprovacoes
+- painel admin para regras, campos, roteamento, mapeamentos e configuracoes globais
+- configuracao de abertura SD e fechamento SD editavel pelo admin
+- estrutura preparada para deploy na Vercel
+
+## Arquitetura
+
+- frontend: Next.js 16 + React 19
+- backend: Route Handlers em `src/app/api`
+- banco: Supabase PostgreSQL
+- auth: Supabase Auth
+- deploy: Vercel
+
+## Estrutura principal
+
+```text
+src/
+  app/
+    (auth)/
+      admin/
+      aprovacoes/
+      dashboard/
+      requisicoes/
+    api/
+      aprovacoes/
+      requisicoes/
+  components/
+  lib/
+supabase/
+  migrations/
+```
+
+## Migrations do banco
+
+As migrations do schema estao em:
+
+- `supabase/migrations/001_initial_schema.sql`
+- `supabase/migrations/002_admin_driven_workflow.sql`
+
+Elas criam:
+
+- enums de papel, status e aprovacao
+- tabelas centrais de requisicoes, aprovacoes, documentos e auditoria
+- tabelas de configuracao admin-driven:
+  - `configuracoes_sistema`
+  - `campos_requisicao_admin`
+  - `fluxos_aprovacao`
+  - `etapas_fluxo`
+  - `mapeamentos_colunas_externas`
+  - `snapshot_fluxo_etapas`
+
+## Configuracoes SD e Excel
+
+O ponto pedido para SD ficou assim:
+
+- `configuracoes_sistema.abertura_sd_padrao`
+- `configuracoes_sistema.fechamento_sd_padrao`
+
+Esses valores sao lidos automaticamente no wizard de nova requisicao e aplicados em novos processos quando o usuario nao informar datas diferentes.
+
+O admin consegue editar isso pela tela:
+
+- `/admin/configuracoes`
+
+O mapeamento entre colunas de Excel e campos do schema PostgreSQL fica em:
+
+- `/admin/mapeamentos`
+
+Os campos do formulario e suas colunas de destino ficam em:
+
+- `/admin/campos`
+
+## Setup local
+
+1. Instale as dependencias:
+
+```bash
+npm install
+```
+
+2. Crie o arquivo `.env.local` com base em `.env.local.example`.
+
+3. Rode as migrations no seu projeto Supabase.
+
+Opcoes comuns:
+
+- via Supabase CLI
+- via SQL Editor do painel Supabase
+
+4. Inicie a aplicacao:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+5. Acesse:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Variaveis de ambiente
 
-## Learn More
+Use estas variaveis localmente e na Vercel:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Observacao:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- o projeto usa placeholders apenas para permitir `next build` sem travar em ambiente sem `.env`
+- em execucao real, configure as chaves corretas no ambiente
 
-## Deploy on Vercel
+## Deploy na Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Importe o repositorio na Vercel.
+2. Defina as 3 variaveis de ambiente do Supabase.
+3. Mantenha o framework como `Next.js`.
+4. Faça o deploy.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+O arquivo `vercel.json` ja define:
+
+- framework `nextjs`
+- regiao `gru1`
+- `Cache-Control: no-store` nas rotas `/api/*`
+
+## Fluxo administrativo sem codigo
+
+O admin consegue alterar sem editar codigo:
+
+- regras de modalidade
+- regras de documentos
+- perguntas de classificacao
+- campos do formulario
+- datas SD e configuracoes globais
+- fluxos e etapas de aprovacao
+- mapeamentos de colunas de Excel
+
+## Validacao executada
+
+Comandos rodados com sucesso neste estado:
+
+```bash
+npx tsc --noEmit
+npm run lint
+npm run build
+```
+
+## Observacoes operacionais
+
+- o shell autenticado foi ajustado para desktop e mobile
+- o layout usa paleta quente inspirada nas referencias visuais recebidas
+- a pagina `/admin/configuracoes` centraliza as datas SD e parametros padrao
+- a aplicacao permanece dependente de dados corretos no Supabase para auth, usuarios e regras
